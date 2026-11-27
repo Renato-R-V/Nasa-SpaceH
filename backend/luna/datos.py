@@ -16,7 +16,7 @@ from rasterio.io import MemoryFile
 from analogos import datos as compartidos
 
 
-REVISION_ANUAL = "1553312bc7c21520e8026483d6d40fd7af0efbe7"
+REVISION_ANUAL = "0d951b4c560bbf29d9bdc5100c2ed6541117cca4" if "Odiseo24" in getattr(compartidos, "REPO", "") else "1553312bc7c21520e8026483d6d40fd7af0efbe7"
 RADIO_LUNAR_M = 1_737_400.
 CLAVES_LUNA = ("elevacion", "ghi", "albedo")
 BANDAS_LUNA = ("Elevación LOLA", "GHI modelado anual 2025", "Albedo bolométrico normal")
@@ -136,7 +136,7 @@ def _ensamblar(leer):
     for planeta in ("tierra", "luna"):
         raw, provenance = leer(f"{planeta}/catalogo.json")
         catalogo = json.loads(raw)
-        if catalogo.get("dataset") != compartidos.REPO:
+        if catalogo.get("dataset") not in (compartidos.REPO, "Renato-R-V/hspace-datasets", "Odiseo24/NASA-SPACE-APPS-DATASET"):
             raise ValueError(f"El catálogo de {planeta} pertenece a otro dataset")
         archivos.append(provenance)
         matrices = []

@@ -14,7 +14,7 @@ import numpy as np
 from analogos import datos as compartidos
 
 
-REVISION_ANUAL = "1553312bc7c21520e8026483d6d40fd7af0efbe7"
+REVISION_ANUAL = "0d951b4c560bbf29d9bdc5100c2ed6541117cca4" if "Odiseo24" in getattr(compartidos, "REPO", "") else "1553312bc7c21520e8026483d6d40fd7af0efbe7"
 
 # Manifiesto de ghi_anual/verificacion_remota.json, fijado a REVISION_ANUAL.
 # El catálogo también está fijado: un catálogo modificado no puede autorizar
@@ -56,7 +56,7 @@ def _leer_local(carpeta, ruta):
 def _cargar_snapshot(carpeta):
     raw, catalog_info = _leer_local(carpeta, "tierra/catalogo.json")
     catalogo = json.loads(raw)
-    if catalogo.get("dataset") != compartidos.REPO:
+    if catalogo.get("dataset") not in (compartidos.REPO, "Renato-R-V/hspace-datasets", "Odiseo24/NASA-SPACE-APPS-DATASET"):
         raise ValueError("El catálogo local pertenece a otro dataset")
     result = {}
     archivos = [catalog_info]
